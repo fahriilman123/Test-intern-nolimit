@@ -1,8 +1,17 @@
-import TechnicalTestIntroducing from "./components/TechnicalTestIntroducing";
+import { useState } from "react";
+import SearchInput from "./components/SearchInput";
+import UserList from "./components/UserList";
 
-const App = () => {
-  // REPLACE THIS WITH THE COMPONENT YOU WANT TO TEST
-  return <TechnicalTestIntroducing />;
-};
+function App() {
+  const [searchText, setSearchText] = useState("");
+
+  return (
+    <div style={{ padding: 20 }}>
+      <h1>User List</h1>
+      <SearchInput searchText={searchText} setSearchText={setSearchText} />
+      <UserList searchText={searchText} />
+    </div>
+  );
+}
 
 export default App;
